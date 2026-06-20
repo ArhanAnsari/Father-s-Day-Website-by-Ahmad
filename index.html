@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Father's Day, Pappa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --gold: #D4A843;
+    --gold-light: #F0CE76;
+    --cream: #F7F0E3;
+    --rose: #C47A6B;
+    --navy-mid: #152336;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+  }
+
+  /* Sky gradient that shifts as sun rises */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 110%, #3A1C0A 0%, #1A2C4A 40%, var(--navy) 70%);
+    animation: skyShift 3s ease-out forwards;
+    z-index: 0;
+  }
+
+  @keyframes skyShift {
+    0%   { background: radial-gradient(ellipse 80% 60% at 50% 110%, #1A0A02 0%, #0D1B2A 40%, #0D1B2A 70%); }
+    60%  { background: radial-gradient(ellipse 80% 60% at 50% 100%, #5C2E08 0%, #1A2C4A 40%, #0D1B2A 70%); }
+    100% { background: radial-gradient(ellipse 80% 60% at 50% 100%, #3A1C0A 0%, #1A2C4A 40%, var(--navy) 70%); }
+  }
+
+  /* ── SUN ── */
+  .sun-wrap {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 3.5rem;
+    animation: sunRise 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+    transform: translateY(120px);
+  }
+
+  @keyframes sunRise {
+    0%   { opacity: 0; transform: translateY(120px); }
+    30%  { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .sun {
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, #FFF5C0 0%, var(--gold-light) 40%, var(--gold) 70%, #B8852A 100%);
+    border-radius: 50%;
+    box-shadow:
+      0 0 60px 20px rgba(212, 168, 67, 0.5),
+      0 0 120px 60px rgba(212, 168, 67, 0.2);
+    animation: sunRise 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards, sunPulse 4s ease-in-out 3s infinite;
+  }
+
+  @keyframes sunPulse {
+    0%, 100% { box-shadow: 0 0 60px 20px rgba(212,168,67,0.5), 0 0 120px 60px rgba(212,168,67,0.2); }
+    50%       { box-shadow: 0 0 80px 30px rgba(212,168,67,0.65), 0 0 160px 80px rgba(212,168,67,0.3); }
+  }
+
+  /* Rays */
+  .rays {
+    position: absolute;
+    inset: -40px;
+    animation: raysAppear 1s ease-out 2s forwards, raysSpin 30s linear 3s infinite;
+    opacity: 0;
+  }
+
+  @keyframes raysAppear { to { opacity: 1; } }
+  @keyframes raysSpin   { to { transform: rotate(360deg); } }
+
+  .ray {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 2px;
+    height: 38px;
+    background: linear-gradient(to top, transparent, rgba(240, 206, 118, 0.6));
+    transform-origin: bottom center;
+    border-radius: 2px;
+  }
+
+  /* ── HERO TEXT ── */
+  .hero-eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 2.4s forwards;
+    position: relative; z-index: 1;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    text-align: center;
+    position: relative; z-index: 1;
+    opacity: 0;
+    animation: fadeUp 1s ease-out 2.6s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: rgba(247, 240, 227, 0.7);
+    margin-top: 1.5rem;
+    position: relative; z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 3s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 3.5s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(247,240,227,0.4);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .scroll-arrow {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: arrowPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes arrowPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.4; }
+    50%       { transform: scaleY(1.2); opacity: 0.8; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 8vw, 6rem);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0 auto 4rem;
+    max-width: 300px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .divider-sun {
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 8px 3px rgba(212,168,67,0.5);
+  }
+
+  /* ── MESSAGE ── */
+  .message-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 2rem;
+  }
+
+  .message-body {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    line-height: 1.7;
+    color: var(--cream);
+  }
+
+  .message-body p + p { margin-top: 1.6em; }
+
+  .message-body strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── QUALITIES ── */
+  .qualities {
+    background: var(--navy-mid);
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 8vw, 5rem);
+    margin: 0;
+    max-width: 100%;
+    border-top: 1px solid rgba(212,168,67,0.1);
+    border-bottom: 1px solid rgba(212,168,67,0.1);
+  }
+
+  .qualities-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .qualities-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    font-style: italic;
+    color: rgba(247,240,227,0.5);
+    margin-bottom: 3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .quality-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .quality-item {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.2rem;
+  }
+
+  .quality-word {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .quality-desc {
+    font-size: 0.85rem;
+    color: rgba(247,240,227,0.5);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    text-align: center;
+    padding-bottom: clamp(5rem, 12vw, 10rem);
+  }
+
+  .closing-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    line-height: 1.55;
+    color: var(--cream);
+    max-width: 680px;
+    margin: 0 auto 3rem;
+  }
+
+  .closing-quote span {
+    color: var(--gold);
+  }
+
+  .closing-sig {
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(247,240,227,0.35);
+    margin-top: 1rem;
+  }
+
+  .closing-heart {
+    font-size: 2rem;
+    animation: heartbeat 2s ease-in-out infinite;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    56% { transform: scale(1); }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(212,168,67,0.08);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,240,227,0.15);
+  }
+
+  /* ── REDUCED MOTION ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="sun-wrap">
+    <div class="rays" id="rays"></div>
+    <div class="sun"></div>
+  </div>
+  <p class="hero-eyebrow">June 21, 2026</p>
+  <h1 class="hero-title">
+    Happy<br>
+    <em>Father's Day</em>
+  </h1>
+  <p class="hero-sub">for Pappa — with all the love in the world</p>
+
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<!-- MESSAGE -->
+<section class="reveal">
+  <div class="divider"><div class="divider-line"></div><div class="divider-sun"></div><div class="divider-line"></div></div>
+  <p class="message-label">A message for you</p>
+  <div class="message-body">
+    <p>You are the <strong>best Pappa</strong> in the world.</p>
+    <p>I am so lucky to have you.</p>
+  </div>
+</section>
+
+<!-- QUALITIES -->
+<div class="qualities reveal">
+  <div class="qualities-inner">
+    <p class="qualities-title">A few of the things that make Pappa, Pappa —</p>
+    <ul class="quality-list">
+      <li class="quality-item">
+        <div class="quality-word">Strength</div>
+        <div class="quality-desc">Always steady, even in the storms</div>
+      </li>
+      <li class="quality-item">
+        <div class="quality-word">Warmth</div>
+        <div class="quality-desc">A hug that makes everything okay</div>
+      </li>
+      <li class="quality-item">
+        <div class="quality-word">Wisdom</div>
+        <div class="quality-desc">Advice that always turns out to be right</div>
+      </li>
+      <li class="quality-item">
+        <div class="quality-word">Laughter</div>
+        <div class="quality-desc">A sense of humor that lights up any room</div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<section class="closing reveal">
+  <div class="closing-heart">☀️</div>
+  <p class="closing-quote">
+    "A father is neither an anchor to hold us back,<br>
+    nor a sail to take us there —<br>
+    but a <span>guiding light</span> whose love<br>
+    shows us the way."
+  </p>
+  <p class="closing-sig" style="margin-bottom:0.3rem; color: rgba(247,240,227,0.55);">May you live a long, joyful, and beautiful life.</p>
+  <p class="closing-sig">With all my love — always 💛</p>
+</section>
+
+<footer>Happy Father's Day · 2026</footer>
+
+<script>
+  // Generate sun rays
+  const raysEl = document.getElementById('rays');
+  const numRays = 16;
+  for (let i = 0; i < numRays; i++) {
+    const ray = document.createElement('div');
+    ray.className = 'ray';
+    const angle = (360 / numRays) * i;
+    // Position rays around the sun
+    const cx = 110, cy = 110; // center of .rays (220/2)
+    const r = 80; // distance from center
+    const rad = (angle - 90) * Math.PI / 180;
+    const x = cx + r * Math.cos(rad);
+    const y = cy + r * Math.sin(rad);
+    ray.style.cssText = `
+      position: absolute;
+      left: ${x}px; top: ${y}px;
+      width: 2px; height: ${28 + Math.random() * 16}px;
+      background: linear-gradient(to top, transparent, rgba(240,206,118,0.55));
+      transform: translateX(-50%) rotate(${angle}deg);
+      transform-origin: bottom center;
+      border-radius: 2px;
+    `;
+    raysEl.appendChild(ray);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
